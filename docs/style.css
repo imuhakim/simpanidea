@@ -1445,3 +1445,8 @@ mark {
 .ai-search .section-label .icon { width: 16px; height: 16px; }
 .ai-search .button-row { margin-top: 10px; }
 .tab-inline .icon { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; }
+
+/* Jalan pintas Info Penting di halaman Nota, dalam warna Info Penting. */
+.info-shortcut { --tone: #db2777; margin-left: auto; border-color: color-mix(in srgb, var(--tone) 35%, var(--line)); color: var(--tone); }
+.info-shortcut:hover { background: color-mix(in srgb, var(--tone) 10%, var(--raised)); }
+.info-shortcut .count { margin-left: 2px; padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--tone) 14%, transparent); font-size: 12.5px; font-variant-numeric: tabular-nums; }

@@ -328,7 +328,10 @@ export function renderLibrary(key) {
     children.push(h('div', { class: 'page-head' },
       h('div', { class: 'button-row' },
         h('button', { class: 'button', type: 'button', onclick: () => openComposer({ kind: 'note', mode: 'note' }) }, icon('note'), 'Nota baru'),
-        h('button', { class: 'button', type: 'button', onclick: () => openComposer({ kind: 'note', mode: 'checklist' }) }, icon('check'), 'Checklist baru'))));
+        h('button', { class: 'button', type: 'button', onclick: () => openComposer({ kind: 'note', mode: 'checklist' }) }, icon('check'), 'Checklist baru'),
+        // Jalan pintas ke Info Penting, kerana Nota ialah halaman pertama yang dibuka.
+        h('a', { class: 'button info-shortcut', href: '#info' }, icon('lock'), 'Info Penting',
+          h('span', { class: 'count' }, String(state.items.filter(LIBRARY_VIEWS.info.filter).length))))));
   }
 
   if (key === 'info') {

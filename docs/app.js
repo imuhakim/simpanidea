@@ -34,8 +34,8 @@ const NAV_GROUPS = [
   { label: 'Lain-lain', views: ['archive', 'trash', 'settings'] }
 ];
 const TAB_VIEWS = ['inbox', 'note', 'image', 'link', 'watch'];
-const PHONE_WIDTH = '(max-width: 760px)';
-const startView = () => (window.matchMedia(PHONE_WIDTH).matches ? 'image' : 'inbox');
+// Nota dibuka dahulu, di phone dan di komputer.
+const startView = () => 'note';
 
 const $ = (id) => document.getElementById(id);
 
