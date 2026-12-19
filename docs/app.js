@@ -33,7 +33,7 @@ const NAV_GROUPS = [
   { label: 'Belajar', views: ['classes', 'watch'] },
   { label: 'Lain-lain', views: ['archive', 'trash', 'settings'] }
 ];
-const TAB_VIEWS = ['inbox', 'note', 'image', 'link', 'watch'];
+const TAB_VIEWS = ['inbox', 'image', 'note', 'link', 'watch'];
 // Nota dibuka dahulu, di phone dan di komputer.
 const startView = () => 'note';
 

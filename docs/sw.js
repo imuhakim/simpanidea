@@ -1,6 +1,6 @@
 importScripts('store.js');
 
-const CACHE_NAME = 'simpanidea-v20';
+const CACHE_NAME = 'simpanidea-v21';
 const APP_FILES = [
   './', 'index.html', 'app.js', 'store.js', 'style.css',
   'lib/ai-context.js', 'lib/checklist.js', 'lib/data.js', 'lib/dom.js', 'lib/images.js', 'lib/payments.js', 'lib/pin.js', 'lib/profile.js', 'lib/search.js', 'lib/vault.js', 'lib/video.js',
