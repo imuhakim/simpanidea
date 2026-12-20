@@ -1,6 +1,7 @@
 // Penyunting nota, sama ada teks biasa atau checklist. Dikongsi oleh borang Tambah dan butiran nota.
 import { checklistText, parseChecklist, rowsFromText, textFromRows } from '../lib/checklist.js';
 import { h, icon } from '../lib/dom.js';
+import { makeSortable } from '../lib/sortable.js';
 
 function checklistEditor(initialRows) {
   const list = h('div', { class: 'check-rows' });
@@ -48,6 +49,7 @@ function checklistEditor(initialRows) {
       }
     });
     const row = h('div', { class: 'check-row' },
+      h('button', { class: 'drag-grip', type: 'button', 'aria-label': 'Seret untuk susun', title: 'Seret untuk susun' }, icon('grip')),
       h('input', { class: 'check-box', type: 'checkbox', checked: done, 'aria-label': 'Tanda siap' }),
       input,
       h('button', {
@@ -63,6 +65,8 @@ function checklistEditor(initialRows) {
   }
 
   (initialRows.length ? initialRows : [{}]).forEach((data) => addRow(data));
+  // Baris sudah dialih dalam DOM, dan rows() membaca terus dari DOM.
+  makeSortable(list, { handle: '.drag-grip', onDrop: () => {} });
 
   return {
     element: h('div', {}, list,

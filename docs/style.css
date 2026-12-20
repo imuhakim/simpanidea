@@ -1450,3 +1450,33 @@ mark {
 .info-shortcut { --tone: #db2777; margin-left: auto; border-color: color-mix(in srgb, var(--tone) 35%, var(--line)); color: var(--tone); }
 .info-shortcut:hover { background: color-mix(in srgb, var(--tone) 10%, var(--raised)); }
 .info-shortcut .count { margin-left: 2px; padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--tone) 14%, transparent); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+/* Seret untuk menyusun perkara checklist */
+.note-check-row { display: flex; align-items: flex-start; gap: 2px; border-radius: 8px; }
+.note-check-row .note-check { flex: 1; min-width: 0; }
+.drag-grip {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: grab;
+  touch-action: none;
+}
+.drag-grip:hover { background: color-mix(in srgb, var(--tone-fg) 10%, transparent); color: var(--tone-fg); }
+.drag-grip .icon { width: 16px; height: 16px; }
+.check-row .drag-grip { margin-right: -4px; }
+.sorting {
+  position: relative;
+  z-index: 2;
+  background: var(--raised);
+  box-shadow: 0 6px 18px rgb(0 0 0 / .16);
+  outline: 2px solid var(--tone-fg);
+  outline-offset: 1px;
+}
+.sorting .drag-grip { cursor: grabbing; color: var(--tone-fg); }

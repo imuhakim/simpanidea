@@ -7,6 +7,7 @@ import { parseVideo } from '../lib/video.js';
 import { archiveWithUndo, manageButtons } from './manage.js';
 import { askAiButton } from './ai.js';
 import { noteEditor } from './checklist.js';
+import { makeSortable, moveItem } from '../lib/sortable.js';
 import { openChecklistToBoard, openMergeChecklists } from './checklist-tools.js';
 import { NO_CATEGORY, categoriesOf, categoryFilter, categoryPicker, inCategory } from './category.js';
 import { openComposer } from './compose.js';
@@ -192,26 +193,38 @@ function toggleChecklist(id, index, done, box) {
   patchItem(id, { text: checklistText(rows) });
 }
 
+/** Susunan baru disimpan terus selepas baris diseret. */
+function reorderChecklist(id, from, to) {
+  const item = findItem(id);
+  const rows = item && parseChecklist(item.text);
+  if (!rows) return;
+  patchItem(id, { text: checklistText(moveItem(rows, from, to)) });
+}
+
 function checklistCard(item, rows) {
+  const checks = h('div', { class: 'note-checks' }, rows.map((row, index) => h('div', { class: 'note-check-row' },
+    h('label', { class: 'note-check' + (row.done ? ' done' : '') },
+      h('input', {
+        class: 'check-box',
+        type: 'checkbox',
+        checked: row.done,
+        onchange: (event) => {
+          const box = event.target.getBoundingClientRect();
+          // Lepaskan fokus supaya senarai boleh dilukis semula dengan segera.
+          event.target.blur();
+          toggleChecklist(item.id, index, event.target.checked, box);
+        }
+      }),
+      h('span', {}, row.text)),
+    h('button', { class: 'drag-grip', type: 'button', 'aria-label': 'Seret untuk susun: ' + row.text, title: 'Seret untuk susun' }, icon('grip')))));
+  makeSortable(checks, { handle: '.drag-grip', onDrop: (from, to) => reorderChecklist(item.id, from, to) });
   return h('article', {
     class: 'note note-list note-c' + noteColour(item.id),
     onclick: (event) => { if (!event.target.closest('label, button')) openItem(item.id); }
   },
   h('button', { class: 'note-open', type: 'button', onclick: () => openItem(item.id) },
     h('span', { class: 'note-title' }, item.title || 'Checklist')),
-  h('div', { class: 'note-checks' }, rows.map((row, index) => h('label', { class: 'note-check' + (row.done ? ' done' : '') },
-    h('input', {
-      class: 'check-box',
-      type: 'checkbox',
-      checked: row.done,
-      onchange: (event) => {
-        const box = event.target.getBoundingClientRect();
-        // Lepaskan fokus supaya senarai boleh dilukis semula dengan segera.
-        event.target.blur();
-        toggleChecklist(item.id, index, event.target.checked, box);
-      }
-    }),
-    h('span', {}, row.text)))),
+  checks,
   h('span', { class: 'note-meta' }, checklistSummary(rows) + ' · ' + formatDate(item.createdAt)));
 }
 
