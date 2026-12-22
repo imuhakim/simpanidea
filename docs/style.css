@@ -1480,3 +1480,24 @@ mark {
   outline-offset: 1px;
 }
 .sorting .drag-grip { cursor: grabbing; color: var(--tone-fg); }
+
+/* Kotak catatan memanjang ikut isi, supaya nota panjang dibaca dengan menatal panel, bukan kotak kecil. */
+.sheet-body .field textarea.input { field-sizing: content; min-height: 180px; }
+
+/* Nota satu skrin penuh, di phone dan di komputer */
+.sheet.note-page { width: 100vw; }
+.note-page .sheet-head { align-items: center; padding: 8px 14px 8px 22px; }
+.note-page .sheet-heading h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.note-page .sheet-kicker { margin: 0; }
+.note-page .sheet-head,
+.note-page .sheet-body { padding-left: max(22px, calc((100vw - 760px) / 2)); padding-right: max(22px, calc((100vw - 760px) / 2)); }
+.note-page .field-label { display: none; }
+.note-page .note-options .field-label { display: block; }
+.note-page:not(.show-options) .note-options,
+.note-page:not(.show-options) .tabs-inline { display: none; }
+.note-page .note-options { margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.note-page .sheet-body > label.field > .input,
+.note-page .sheet-body .field textarea.input { padding-left: 0; padding-right: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; resize: none; }
+.note-page .sheet-body > label.field { margin-bottom: 4px; }
+.note-page .sheet-body > label.field > .input { font-size: 22px; font-weight: 750; letter-spacing: -.02em; }
+.note-page .sheet-body .field textarea.input { min-height: calc(100dvh - 210px); font-size: 17px; line-height: 1.65; }

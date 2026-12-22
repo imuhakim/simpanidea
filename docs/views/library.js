@@ -402,6 +402,8 @@ export function openItem(id) {
     h('option', { value: '', selected: item.ruang === '' }, 'Inbox'),
     h('option', { value: 'info', selected: item.ruang === 'info' }, 'Info Penting'));
   const isNew = item.status !== 'dilihat';
+  // Nota dibuka satu skrin penuh: tajuk dan isi sahaja, dan kawalan lain di sebalik butang tiga titik.
+  const isNote = item.type === 'note';
   const video = item.type === 'link' ? parseVideo(item.url) : null;
   let handled = false;
   let dialog;
@@ -442,8 +444,38 @@ export function openItem(id) {
     isChecklist && h('button', { class: 'button', type: 'button', onclick: () => handOver(openMergeChecklists) }, icon('note'), 'Gabung checklist'),
     isChecklist && h('button', { class: 'button', type: 'button', onclick: () => handOver(openChecklistToBoard) }, icon('board'), 'Pindah ke Kanban')
   ];
-  body.push(h('div', { class: 'sheet-actions' }, quickActions));
-  body.push(field('Tajuk', titleInput), category && category.element, editor.element, field('Simpan di', place));
+  const manage = manageButtons({
+    table: 'Item',
+    id: item.id,
+    read: () => ({ title: titleInput.value.trim(), text: editor.value(), gambar: attachments.value() }),
+    done: () => {
+      handled = true;
+      attachments.commit();
+      dialog.close();
+    }
+  });
+  const noteOptions = isNote && h('div', { class: 'note-options', id: 'note-options' },
+    h('div', { class: 'sheet-actions' }, quickActions, manage),
+    field('Simpan di', place));
+  const optionsButton = isNote && h('button', {
+    class: 'icon-button',
+    type: 'button',
+    'data-head': '',
+    'aria-label': 'Pilihan nota',
+    'aria-expanded': 'false',
+    'aria-controls': 'note-options',
+    onclick: () => {
+      const open = dialog.classList.toggle('show-options');
+      optionsButton.setAttribute('aria-expanded', String(open));
+      if (open) dialog.querySelector('.sheet-body').scrollTop = 0;
+    }
+  }, icon('more'));
+  if (isNote) {
+    body.push(noteOptions, field('Tajuk', titleInput), editor.element);
+  } else {
+    body.push(h('div', { class: 'sheet-actions' }, quickActions));
+    body.push(field('Tajuk', titleInput), category && category.element, editor.element, field('Simpan di', place));
+  }
   if (item.type !== 'image') body.push(h('div', { class: 'field' }, h('span', { class: 'field-label' }, 'Gambar'), attachments.element));
 
   // Perubahan disimpan sendiri bila panel ditutup dengan apa cara sekalipun, bukan hanya dengan butang Simpan.
@@ -483,18 +515,10 @@ export function openItem(id) {
     body,
     autosave: persist,
     actions: [
-      ...manageButtons({
-        table: 'Item',
-        id: item.id,
-        read: () => ({ title: titleInput.value.trim(), text: editor.value(), gambar: attachments.value() }),
-        done: () => {
-          handled = true;
-          attachments.commit();
-          dialog.close();
-        }
-      }),
+      ...(isNote ? [optionsButton] : manage),
       h('span', { class: 'foot-spacer' }),
       h('button', { class: 'button primary', type: 'button', onclick: () => dialog.close() }, 'Simpan')
     ]
   });
+  if (isNote) dialog.classList.add('note-page');
 }
