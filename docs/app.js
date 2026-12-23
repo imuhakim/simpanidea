@@ -128,7 +128,7 @@ function renderChrome() {
   const banner = $('banner');
   banner.hidden = !state.needsBackendUpdate;
   if (state.needsBackendUpdate) {
-    banner.textContent = 'Backend Google masih versi lama, jadi arkib, sampah dan AI belum berfungsi. ' +
+    banner.textContent = 'Backend Google masih versi lama, jadi sesetengah ciri belum berfungsi dan nota panjang mungkin dipotong. ' +
       'Tampal Code.gs dan appsscript.json baru dalam Apps Script, jalankan setup, kemudian Deploy → Manage deployments → Edit → New version.';
   }
 }

@@ -10,7 +10,9 @@ const EMPTY_TABLES = () => ({ Item: [], Tugasan: [], Kad: [], Lajur: [], Kelas: 
 const DATED_TABLES = new Set(['Tugasan', 'Kad', 'Kelas', 'Resit', 'Perbualan', 'MesejAI']);
 // Item ditulis dengan nama lajur Sheet, tapi dibaca dalam app dengan nama yang lebih mudah.
 const ITEM_FIELD_TO_COLUMN = { title: 'tajuk', text: 'nota', status: 'status', ruang: 'ruang', gambar: 'gambar', kategori: 'kategori' };
-const REQUIRED_BACKEND_VERSION = 7;
+const REQUIRED_BACKEND_VERSION = 8;
+/** Sama dengan MAX_TEXT_LENGTH dalam Code.gs. Teks lebih panjang dipotong semasa disimpan. */
+export const MAX_NOTE_LENGTH = 45000;
 const TRASH_DAYS = 30;
 export const TRASH_LIFETIME_DAYS = TRASH_DAYS;
 let purgedThisSession = false;

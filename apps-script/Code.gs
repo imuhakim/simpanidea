@@ -50,7 +50,7 @@ var ALLOWED_VALUES = {
   'MesejAI.peranan': ['user', 'assistant']
 };
 // App menyemak nombor ini untuk mengesan backend yang belum dikemas kini.
-var BACKEND_VERSION = 7;
+var BACKEND_VERSION = 8;
 
 var ANTHROPIC_URL = 'https://api.anthropic.com/v1';
 var ANTHROPIC_VERSION = '2026-10-21';
@@ -196,7 +196,8 @@ var RESOLVABLE_HOSTS = [
 
 var MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 var MAX_TITLE_LENGTH = 500;
-var MAX_TEXT_LENGTH = 5000;
+// Satu sel Sheets terhad kepada 50,000 aksara; baki ruang untuk keselamatan.
+var MAX_TEXT_LENGTH = 45000;
 var MAX_CATEGORY_LENGTH = 40;
 var MAX_URL_LENGTH = 2000;
 var MAX_AI_MESSAGE_CELL = 45000;

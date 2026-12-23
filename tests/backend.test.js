@@ -19,6 +19,15 @@ function ready() {
 const dataRows = (harness, sheet = 'Item') => harness.state.sheets[sheet].rows.slice(1);
 const image = { type: 'image', mimeType: 'image/webp', dataBase64: PNG_BASE64, title: 'ss.png' };
 
+test('nota panjang melebihi 5,000 aksara disimpan penuh', () => {
+  const { harness, save } = ready();
+  const panjang = 'a'.repeat(30000);
+  assert.equal(save({ type: 'note', text: panjang }).ok, true);
+  assert.equal(String(dataRows(harness)[0][5]).length, 30000);
+  assert.equal(save({ type: 'note', text: 'b'.repeat(60000) }).ok, true);
+  assert.ok(String(dataRows(harness).at(-1)[5]).length <= 45000);
+});
+
 test('setup boleh dijalankan semula tanpa menukar kunci atau mencipta berganda', () => {
   const { harness, secret } = ready();
   const folders = harness.state.folders.length;
@@ -298,7 +307,7 @@ test('arkib dan sampah disimpan tanpa membuang data atau fail', () => {
 
 test('listAll melaporkan versi backend', () => {
   const { call } = ready();
-  assert.equal(call({ action: 'listAll' }).version, 7);
+  assert.equal(call({ action: 'listAll' }).version, 8);
 });
 
 const GOOD_KEY = 'sk-ant-api03-' + 'a'.repeat(40);

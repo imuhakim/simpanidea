@@ -2,6 +2,7 @@
 import { checklistText, parseChecklist, rowsFromText, textFromRows } from '../lib/checklist.js';
 import { h, icon } from '../lib/dom.js';
 import { makeSortable } from '../lib/sortable.js';
+import { MAX_NOTE_LENGTH } from '../lib/data.js';
 
 function checklistEditor(initialRows) {
   const list = h('div', { class: 'check-rows' });
@@ -92,6 +93,19 @@ export function noteEditor({ text = '', mode = '', label = 'Catatan', placeholde
   let current = mode || (parseChecklist(text) ? 'checklist' : 'note');
   let checklist = current === 'checklist' ? checklistEditor(rowsFromText(text)) : null;
   const body = h('div', {});
+  // Amaran awal supaya teks tidak hilang tanpa disedari bila nota melebihi had simpanan.
+  const lengthWarning = h('span', { class: 'field-hint failed', role: 'status', hidden: true });
+  function checkLength() {
+    const length = current === 'checklist' ? checklistText(checklist.rows()).length : textarea.value.length;
+    const over = length > MAX_NOTE_LENGTH;
+    lengthWarning.hidden = !over;
+    if (over) {
+      lengthWarning.textContent = 'Nota ini ' + length.toLocaleString('ms-MY') + ' aksara. Hanya ' +
+        MAX_NOTE_LENGTH.toLocaleString('ms-MY') + ' aksara pertama akan disimpan. Pecahkan kepada dua nota.';
+    }
+  }
+  textarea.addEventListener('input', checkLength);
+  body.addEventListener('input', checkLength);
   const heading = h('span', { class: 'field-label' }, label);
   const modeButtons = {
     note: h('button', { class: 'tab-inline', type: 'button', onclick: () => switchTo('note') }, 'Nota biasa'),
@@ -103,6 +117,7 @@ export function noteEditor({ text = '', mode = '', label = 'Catatan', placeholde
     modeButtons.checklist.setAttribute('aria-pressed', String(current === 'checklist'));
     heading.hidden = current === 'checklist';
     body.replaceChildren(current === 'checklist' ? checklist.element : textarea);
+    checkLength();
   }
 
   function switchTo(next) {
@@ -124,7 +139,8 @@ export function noteEditor({ text = '', mode = '', label = 'Catatan', placeholde
     element: h('div', { class: 'field' },
       showModes && h('div', { class: 'tabs-inline', role: 'group', 'aria-label': 'Bentuk nota' }, modeButtons.note, modeButtons.checklist),
       heading,
-      body),
+      body,
+      lengthWarning),
     value: () => (current === 'checklist' ? checklistText(checklist.rows()) : textarea.value),
     mode: () => current,
     focus
